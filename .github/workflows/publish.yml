@@ -1,0 +1,78 @@
+# Publishes the apt repository on GitHub Pages: collects the .deb packages of
+# each project's latest release, builds the package index, signs it and deploys
+# the result. Nothing is kept between runs, so the site always holds exactly
+# the latest releases. To add a project, add it to PROJECTS.
+#
+# Secret: APT_GPG_KEY, the armored private signing key without a passphrase.
+# Its public half is published as partoska.gpg.
+
+name: Publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  PROJECTS: bikini cisivi dpal p6a-cmd liteblob
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y apt-utils gnupg gpgv
+      - name: Collect packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p site/pool
+          for project in $PROJECTS; do
+            releases=$(gh release list -R "partoska/$project" \
+              --exclude-drafts --exclude-pre-releases --json tagName -q length)
+            if [ "$releases" = 0 ]; then
+              echo "::warning::$project has no release yet, skipping"
+              continue
+            fi
+            # Fails when the latest release has no .deb, so that a package
+            # never disappears from the repository unnoticed.
+            gh release download -R "partoska/$project" -p '*.deb' -D site/pool
+          done
+          ls -l site/pool
+      - name: Build and sign the index
+        env:
+          APT_GPG_KEY: ${{ secrets.APT_GPG_KEY }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$APT_GPG_KEY" | gpg --batch --import
+          cd site
+          gpg --export > partoska.gpg
+          apt-ftparchive packages pool > Packages
+          gzip -9k Packages
+          # Written outside first, so that Release does not list itself.
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin=Partoska \
+            -o APT::FTPArchive::Release::Label=Partoska \
+            -o APT::FTPArchive::Release::Suite=stable \
+            -o APT::FTPArchive::Release::Architectures="amd64 arm64 armhf" \
+            release . > ../Release
+          mv ../Release Release
+          gpg --batch --yes --clearsign -o InRelease Release
+          gpg --batch --yes --armor --detach-sign -o Release.gpg Release
+          # What machines check with the published key has to pass here first.
+          gpgv --keyring ./partoska.gpg InRelease
+          gpgv --keyring ./partoska.gpg Release.gpg Release
+          grep -E '^(Package|Version|Architecture):' Packages | paste - - -
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v5
