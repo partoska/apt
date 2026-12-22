@@ -11,19 +11,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 env:
   PROJECTS: bikini cisivi dpal p6a-cmd liteblob
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - name: Install tools
         run: sudo apt-get update && sudo apt-get install -y apt-utils gnupg gpgv
@@ -73,6 +68,18 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: site
+  # A job of its own: right after the upload, the same job may not find the
+  # artifact yet, and a failed deployment can be run again alone.
+  deploy:
+    needs: [build]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deploy
         uses: actions/deploy-pages@v5
