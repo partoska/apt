@@ -18,7 +18,7 @@ sudo apt update
 Then install what you need:
 
 ```bash
-sudo apt install p6a dpal bikini cisivi
+sudo apt install p6a dpal bikini cisivi liteblob
 ```
 
 ## Packages
@@ -29,7 +29,7 @@ sudo apt install p6a dpal bikini cisivi
 | [`dpal`](https://lab.partoska.com/dpal) | Compact user-space tool for process management (Daemon Pal) | [dpal](https://github.com/partoska/dpal) |
 | [`bikini`](https://lab.partoska.com/bikini) | Query and edit INI files from the command line | [bikini](https://github.com/partoska/bikini) |
 | [`cisivi`](https://lab.partoska.com/cisivi) | Query and edit CSV files from the command line | [cisivi](https://github.com/partoska/cisivi) |
-| [`liteblob`](https://lab.partoska.com/liteblob) | Simple, streaming object storage (coming with its first release; no armhf) | [liteblob](https://github.com/partoska/liteblob) |
+| [`liteblob`](https://lab.partoska.com/liteblob) | Simple, streaming object storage (amd64 and arm64 only) | [liteblob](https://github.com/partoska/liteblob) |
 
 Please report problems in the issues of the tool's own repository.
 
@@ -67,6 +67,7 @@ Installed tools stay until you remove them with `sudo apt remove`.
 
 ## Links
 
+- [Web page of this repository](https://partoska.github.io/apt/) with the current versions
 - [Partoska Laboratory](https://lab.partoska.com) and [its products](https://lab.partoska.com/en/products)
 - [Partoska](https://www.partoska.com)
 - Also available through [Homebrew](https://github.com/partoska/homebrew-tap) and [Scoop](https://github.com/partoska/scoop-bucket)

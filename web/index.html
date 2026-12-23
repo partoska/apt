@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Partoska Laboratory APT Repository</title>
+<meta name="description" content="Official APT repository for Partoska Laboratory tools, for Ubuntu and Debian.">
+<link rel="canonical" href="https://partoska.github.io/apt/">
+<link rel="icon" href="https://lab.partoska.com/favicon.ico">
+<style>
+:root {
+  --bg: oklch(97.5% 0.008 280); --surface: oklch(100% 0 0);
+  --text: oklch(20% 0.02 280); --muted: oklch(50% 0.03 280);
+  --border: oklch(89% 0.014 280); --accent: oklch(54% 0.21 287);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: oklch(13% 0.02 280); --surface: oklch(19% 0.026 280);
+    --text: oklch(97.5% 0.008 280); --muted: oklch(73% 0.03 280);
+    --border: oklch(30% 0.024 280); --accent: oklch(72% 0.165 292);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 "Roboto Flex", Roboto, system-ui, sans-serif;
+}
+main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+main { padding-top: 3.5rem; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; margin: 0 0 .5rem; text-wrap: balance; }
+h2 { font-size: 1.2rem; margin: 2.5rem 0 .5rem; }
+p { margin: .5rem 0; }
+.lead { color: var(--muted); font-size: 1.1rem; }
+a { color: var(--accent); text-underline-offset: .15em; }
+a:focus-visible, pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, pre { font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .875rem; }
+pre {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: .9rem 1rem; margin: .75rem 0; overflow-x: auto;
+}
+.key { white-space: pre-wrap; }
+ul { list-style: none; margin: .75rem 0; padding: 0; border-top: 1px solid var(--border); }
+li {
+  display: grid; grid-template-columns: 1fr auto; gap: 0 1rem;
+  padding: .75rem 0; border-bottom: 1px solid var(--border);
+}
+li a { font-weight: 600; justify-self: start; }
+.version { justify-self: end; font-variant-numeric: tabular-nums; }
+.about, .arch { color: var(--muted); font-size: .925rem; }
+.arch { text-align: right; }
+footer { color: var(--muted); font-size: .925rem; padding-top: 3rem; padding-bottom: 3rem; }
+@media (max-width: 34rem) {
+  .about, .arch { grid-column: 1 / -1; text-align: left; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Partoska Laboratory APT Repository</h1>
+<p class="lead">Our command-line tools for Ubuntu 24.04, Debian 13 and newer.</p>
+
+<h2>Add the repository</h2>
+<pre tabindex="0"><code>curl -fsSL https://partoska.github.io/apt/partoska.gpg \
+  | sudo tee /usr/share/keyrings/partoska.gpg &gt; /dev/null
+echo "deb [signed-by=/usr/share/keyrings/partoska.gpg]" \
+  "https://partoska.github.io/apt ./" \
+  | sudo tee /etc/apt/sources.list.d/partoska.list
+sudo apt update</code></pre>
+
+<h2>Install what you need</h2>
+<pre tabindex="0"><code>sudo apt install @NAMES@</code></pre>
+<p>New versions arrive with your regular system updates.</p>
+
+<h2>Packages</h2>
+<ul>
+@PACKAGES@
+</ul>
+
+<h2>Signing key</h2>
+<p>The package index is signed with <a href="partoska.gpg">this key</a>. Its fingerprint is:</p>
+<pre class="key"><code>45C7 DBBC A290 7B60 0C2A  0756 8DE0 867F 9AA1 983A</code></pre>
+</main>
+<footer>
+<a href="https://lab.partoska.com">Partoska Laboratory</a> ·
+<a href="https://github.com/partoska/apt">Source and help</a> ·
+<a href="https://www.partoska.com">Partoska.com</a>
+</footer>
+</body>
+</html>

@@ -1,7 +1,8 @@
 # Publishes the apt repository on GitHub Pages: collects the .deb packages of
-# each project's latest release, builds the package index, signs it and deploys
-# the result. Nothing is kept between runs, so the site always holds exactly
-# the latest releases. To add a project, add it to PROJECTS.
+# each project's latest release, builds the package index, signs it, adds the
+# web page (web/) and deploys the result. Nothing is kept between runs, so the
+# site always holds exactly the latest releases. To add a project, add it to
+# PROJECTS; its releases must have .deb files.
 #
 # Secret: APT_GPG_KEY, the armored private signing key without a passphrase.
 # Its public half is published as partoska.gpg.
@@ -20,6 +21,8 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
       - name: Install tools
         run: sudo apt-get update && sudo apt-get install -y apt-utils gnupg gpgv
       - name: Collect packages
@@ -64,6 +67,8 @@ jobs:
           gpgv --keyring ./partoska.gpg InRelease
           gpgv --keyring ./partoska.gpg Release.gpg Release
           grep -E '^(Package|Version|Architecture):' Packages | paste - - -
+      - name: Write the web page
+        run: python3 web/render.py site
       - name: Upload the site
         uses: actions/upload-pages-artifact@v5
         with:
