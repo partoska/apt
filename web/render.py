@@ -2,11 +2,12 @@
 """Fills the page's package list from the index: render.py <site>.
 
 Reads <site>/Packages and writes <site>/index.html, so that the page always
-shows what the repository holds.
+shows what the repository holds. The logo goes beside it.
 """
 
 import html
 import pathlib
+import shutil
 import sys
 
 site = pathlib.Path(sys.argv[1])
@@ -41,7 +42,9 @@ for name, package in sorted(packages.items()):
         f'<span class="arch">{arch}</span></li>'
     )
 
-page = pathlib.Path(__file__).with_name("index.html").read_text()
+web = pathlib.Path(__file__).parent
+page = (web / "index.html").read_text()
 page = page.replace("@NAMES@", html.escape(" ".join(sorted(packages))))
 page = page.replace("@PACKAGES@", "\n".join(rows))
 (site / "index.html").write_text(page)
+shutil.copy(web / "logo.svg", site)

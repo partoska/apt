@@ -7,7 +7,7 @@
 <title>Partoska Laboratory APT Repository</title>
 <meta name="description" content="Official APT repository for Partoska Laboratory tools, for Ubuntu and Debian.">
 <link rel="canonical" href="https://partoska.github.io/apt/">
-<link rel="icon" href="https://lab.partoska.com/favicon.ico">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
 :root {
   --bg: oklch(97.5% 0.008 280); --surface: oklch(100% 0 0);
@@ -30,6 +30,8 @@ main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
 main { padding-top: 3.5rem; }
 h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; margin: 0 0 .5rem; text-wrap: balance; }
 h2 { font-size: 1.2rem; margin: 2.5rem 0 .5rem; }
+.logo { display: inline-block; margin: 0 0 1rem -.4rem; }
+.logo img { display: block; }
 p { margin: .5rem 0; }
 .lead { color: var(--muted); font-size: 1.1rem; }
 a { color: var(--accent); text-underline-offset: .15em; }
@@ -57,6 +59,7 @@ footer { color: var(--muted); font-size: .925rem; padding-top: 3rem; padding-bot
 </head>
 <body>
 <main>
+<a class="logo" href="https://lab.partoska.com"><img src="logo.svg" width="72" height="72" alt="Partoska Laboratory"></a>
 <h1>Partoska Laboratory APT Repository</h1>
 <p class="lead">Our command-line tools for Ubuntu 24.04, Debian 13 and newer.</p>
 
