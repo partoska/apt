@@ -16,7 +16,7 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  PROJECTS: bikini cisivi dpal p6a-cmd liteblob
+  PROJECTS: bikini cisivi dpal p6a-cmd liteblob liteblob-s3 liteblob-webdav
 jobs:
   build:
     runs-on: ubuntu-24.04

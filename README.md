@@ -19,6 +19,9 @@ Then install what you need:
 
 ```bash
 sudo apt install p6a dpal bikini cisivi liteblob
+
+# Storage plugins for LiteBlob
+sudo apt install liteblob-s3 liteblob-webdav
 ```
 
 ## Packages
@@ -30,6 +33,8 @@ sudo apt install p6a dpal bikini cisivi liteblob
 | [`bikini`](https://lab.partoska.com/bikini) | Query and edit INI files from the command line | [bikini](https://github.com/partoska/bikini) |
 | [`cisivi`](https://lab.partoska.com/cisivi) | Query and edit CSV files from the command line | [cisivi](https://github.com/partoska/cisivi) |
 | [`liteblob`](https://lab.partoska.com/liteblob) | Simple, streaming object storage (amd64 and arm64 only) | [liteblob](https://github.com/partoska/liteblob) |
+| [`liteblob-s3`](https://github.com/partoska/liteblob-s3) | S3 storage plugin for LiteBlob (amd64 and arm64 only) | [liteblob-s3](https://github.com/partoska/liteblob-s3) |
+| [`liteblob-webdav`](https://github.com/partoska/liteblob-webdav) | WebDAV storage plugin for LiteBlob (amd64 and arm64 only) | [liteblob-webdav](https://github.com/partoska/liteblob-webdav) |
 
 Please report problems in the issues of the tool's own repository.
 
