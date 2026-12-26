@@ -4,7 +4,13 @@ Official APT repository for [Partoska Laboratory](https://lab.partoska.com) tool
 
 ## Install
 
-Add the signing key and the repository once:
+Add the repository once:
+
+```bash
+curl -fsSL https://partoska.github.io/apt/setup.sh | sudo sh
+```
+
+[The script](web/setup.sh) adds the signing key and the repository, and installs nothing. To do the same by hand:
 
 ```bash
 curl -fsSL https://partoska.github.io/apt/partoska.gpg \
@@ -60,6 +66,12 @@ gpg --show-keys --with-fingerprint /usr/share/keyrings/partoska.gpg
 ```
 
 ## Removing
+
+```bash
+curl -fsSL https://partoska.github.io/apt/setup.sh | sudo sh -s -- --remove
+```
+
+Or by hand:
 
 ```bash
 sudo rm /etc/apt/sources.list.d/partoska.list \

@@ -1,8 +1,8 @@
 # Publishes the apt repository on GitHub Pages: collects the .deb packages of
 # each project's latest release, builds the package index, signs it, adds the
-# web page (web/) and deploys the result. Nothing is kept between runs, so the
-# site always holds exactly the latest releases. To add a project, add it to
-# PROJECTS; its releases must have .deb files.
+# web page and setup.sh (web/) and deploys the result. Nothing is kept between
+# runs, so the site always holds exactly the latest releases. To add a project,
+# add it to PROJECTS; its releases must have .deb files.
 #
 # Secret: APT_GPG_KEY, the armored private signing key without a passphrase.
 # Its public half is published as partoska.gpg.

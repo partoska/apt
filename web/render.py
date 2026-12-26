@@ -2,7 +2,7 @@
 """Fills the page's package list from the index: render.py <site>.
 
 Reads <site>/Packages and writes <site>/index.html, so that the page always
-shows what the repository holds. The logo goes beside it.
+shows what the repository holds. The logo and setup.sh go beside it.
 """
 
 import html
@@ -47,4 +47,5 @@ page = (web / "index.html").read_text()
 page = page.replace("@NAMES@", html.escape(" ".join(sorted(packages))))
 page = page.replace("@PACKAGES@", "\n".join(rows))
 (site / "index.html").write_text(page)
-shutil.copy(web / "logo.svg", site)
+for name in ("logo.svg", "setup.sh"):
+    shutil.copy(web / name, site)
